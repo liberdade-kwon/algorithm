@@ -6,6 +6,7 @@
 """
 import json
 import os
+import re
 import sys
 
 
@@ -16,6 +17,21 @@ def code_lines(text):
         if s and not s.startswith("//"):
             lines.append(s)
     return lines
+
+
+# /문제 명령의 새 문제 파일만 예외: programmers/ 아래 아직 없는 파일이고,
+# class Solution 안에 solution 함수 하나만 있으며 그 본문이 TODO() 뿐일 때.
+SCAFFOLD_SOLUTION = re.compile(
+    r"class Solution\s*\{\s*fun solution\([^)]*\)\s*(:\s*[^{=]+)?\{\s*TODO\(\)\s*\}\s*\}"
+)
+
+
+def is_new_problem_scaffold(path, content):
+    if os.path.exists(path) or "/kotlin/programmers/" not in path:
+        return False
+    if len(re.findall(r"^\s*class Solution\b", content, re.M)) != 1:
+        return False
+    return SCAFFOLD_SOLUTION.search(content) is not None
 
 
 def apply_edit(content, old, new, replace_all):
@@ -39,6 +55,8 @@ def main():
 
     if tool == "Write":
         after = ti.get("content", "")
+        if is_new_problem_scaffold(path, after):
+            return 0
     elif tool == "Edit":
         after = apply_edit(before, ti.get("old_string", ""), ti.get("new_string", ""),
                            ti.get("replace_all", False))
