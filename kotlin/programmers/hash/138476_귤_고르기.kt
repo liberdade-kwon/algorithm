@@ -20,16 +20,16 @@ import programmers.summary
 
 class Solution {
     fun solution(k: Int, tangerine: IntArray): Int {
-        val group = tangerine.groupBy { it }.entries.sortedByDescending { it.value.size }
-        val kind = mutableListOf<Int>()
-        var cnt = k
-        for (entry in group) {
-            cnt -= entry.value.size
-            kind.add(entry.key)
+        var answer = 0
+        var limit = 0
 
-            if (cnt <= 0) return kind.size
+        tangerine.toList().groupingBy { it }.eachCount().values.sortedByDescending { it }.forEach {
+            if (limit >= k) return answer
+
+            limit += it
+            answer += 1
         }
-        return -1
+        return answer
     }
 }
 
