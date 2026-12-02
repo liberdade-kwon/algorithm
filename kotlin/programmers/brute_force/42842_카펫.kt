@@ -21,7 +21,18 @@ import programmers.summary
 
 class Solution {
     fun solution(brown: Int, yellow: Int): IntArray {
-        TODO()
+        var answer = intArrayOf()
+        val total = brown + yellow
+
+        for (h in 2 .. total) {
+            if (total % h != 0 ) continue
+            val w = total / h
+            if (w < h) break
+            if ((w - 2) * (h - 2) != yellow) continue
+
+            answer = intArrayOf(w, h)
+        }
+        return answer
     }
 }
 
