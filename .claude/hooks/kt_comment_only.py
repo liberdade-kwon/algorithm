@@ -20,9 +20,11 @@ def code_lines(text):
 
 
 # /문제 명령의 새 문제 파일만 예외: programmers/ 아래 아직 없는 파일이고,
-# class Solution 안에 solution 함수 하나만 있으며 그 본문이 TODO() 뿐일 때.
+# class Solution 안에 solution 함수 하나만 있으며 그 본문이 프로그래머스 기본 코드
+# (`var answer = ...` 한 줄 + `return answer`) 또는 기본 코드가 없을 때의 TODO() 뿐일 때.
 SCAFFOLD_SOLUTION = re.compile(
-    r"class Solution\s*\{\s*fun solution\([^)]*\)\s*(:\s*[^{=]+)?\{\s*TODO\(\)\s*\}\s*\}"
+    r"class Solution\s*\{\s*fun solution\([^)]*\)\s*(:\s*[^{=]+)?\{\s*"
+    r"(TODO\(\)|va[rl] answer\b[^\n;{}]*\n\s*return answer)\s*\}\s*\}"
 )
 
 
