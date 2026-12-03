@@ -21,23 +21,15 @@ import programmers.summary
 
 class Solution {
     fun solution(sizes: Array<IntArray>): Int {
-        var width = 0
+        val widths = mutableListOf<Int>()
         val heights = mutableListOf<Int>()
 
-        for (size in sizes) {
-            var max = 0
-            if (size[0] > size[1]) {
-                heights.add(size[1])
-                max = size[0]
-            } else {
-                heights.add(size[0])
-                max = size[1]
-            }
-
-            if (width < max) width = max
+        sizes.forEach {
+            widths.add(it.max())
+            heights.add(it.min())
         }
 
-        return width.times(heights.max())
+        return widths.max().times(heights.max())
     }
 }
 
