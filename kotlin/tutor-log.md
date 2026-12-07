@@ -98,3 +98,8 @@ A·C 도움은 힌트 1, B는 0. 단계는 1(방향 질문)~4(거의 다 짚음)
 | 2026-12-04 | kotlin/programmers/new/42578_의상.kt | A | 4 | 1 |
 | 2026-12-04 | kotlin/programmers/new/42578_의상.kt | A | 4 | 1 |
 | 2026-12-04 | kotlin/programmers/new/42578_의상.kt | A | 1 | 1 |
+| 2026-12-07 | kotlin/programmers/new/92334_신고_결과_받기.kt | A | 1 | 1 |
+| 2026-12-07 | kotlin/programmers/new/92334_신고_결과_받기.kt | B | 0 | 0 |
+| 2026-12-07 | kotlin/programmers/new/92334_신고_결과_받기.kt | B | 0 | 0 |
+| 2026-12-07 | kotlin/programmers/new/92334_신고_결과_받기.kt | B | 0 | 0 |
+| 2026-12-07 | kotlin/programmers/new/92334_신고_결과_받기.kt | B | 0 | 0 |
