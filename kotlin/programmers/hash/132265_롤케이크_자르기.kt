@@ -28,9 +28,8 @@ class Solution {
         for (i in topping.indices) {
             val elem = topping[i]
 
-            if (right[elem]!! - 1 <= 0) {
-                right.remove(elem)
-            }
+            right[elem] = right[elem]!! - 1
+            if (right[elem]!! <= 0) right.remove(elem)
             if (elem !in left) left.add(elem)
 
             if (left.size == right.keys.size)
