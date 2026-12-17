@@ -23,16 +23,17 @@ class Solution {
     fun solution(topping: IntArray): Int {
         var answer: Int = 0
         val left = mutableSetOf<Int>()
-        var right = topping.toList().groupingBy { it }.eachCount().keys.toSet().size
+        var right = topping.toList().groupingBy { it }.eachCount().toMutableMap()
 
         for (i in topping.indices) {
-            val eachCount = topping.slice(i until topping.size).groupingBy { it }.eachCount().toMutableMap()
             val elem = topping[i]
 
-            if (eachCount[elem]!! - 1 <= 0) right -= 1
+            if (right[elem]!! - 1 <= 0) {
+                right.remove(elem)
+            }
             if (elem !in left) left.add(elem)
 
-            if (left.size == right)
+            if (left.size == right.keys.size)
                 answer += 1
         }
 
